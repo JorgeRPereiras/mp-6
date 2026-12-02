@@ -1,40 +1,45 @@
-import { auth, signIn, signOut } from "@/auth";
+import { signIn } from "@/auth";
+import styled from "styled-components";
 
-export default async function AuthForm() {
-    const session = await auth();
+const PageWrapper = styled.div`
+    background-color: #DCD7C9;
+    /*90% width*/
+    width: 90%;
+    /*vertical margin of (0) and horizontal margin in (auto)*/
+    margin: 0 auto;
+    /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
+    font: normal small-caps bold calc(2px + 2vw) verdana, arial, helvetica, sans-serif;
+    /*No white spaces at the bottom*/
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+`;
 
-    if (!session?.user) {
-        return (
-            <form
-                action={async () => {
-                    "use server";
-                    await signIn("github");
-                }}
-            >
-                <button type="submit">Sign in with GitHub</button>
-            </form>
-        );
-    }
+const StyledButton = styled.button`
+    background-color: #F0EDE5;
+    color: #2C3639;
+    border: 2px solid #A27B5C;
+    border-radius: 8px;
+    padding: 5%;
+    font: bold calc(2px + 1vw) Verdana, Arial, Helvetica, sans-serif;
+    cursor: pointer;
+`;
 
-    const { name, email, username, image } = session.user;
-
+export default function AuthForm() {
     return (
-        <div>
-            {image && (
-                <img src={image} alt={`${name}'s profile`} width={96} height={96} />
-            )}
-            <p>Name: {name}</p>
-            <p>Username: {username}</p>
-            <p>Email: {email ?? "Not available"}</p>
-
+        <PageWrapper>
             <form
                 action={async () => {
                     "use server";
-                    await signOut();
+                    await signIn("github", { redirectTo: "/profile" });
                 }}
             >
-                <button type="submit">Sign out</button>
+                <StyledButton>
+                    Sign in with GitHub
+                </StyledButton>
             </form>
-        </div>
+        </PageWrapper>
     );
 }
