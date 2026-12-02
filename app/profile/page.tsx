@@ -10,7 +10,7 @@ const PageWrapper = styled.div`
     /*vertical margin of (0) and horizontal margin in (auto)*/
     margin: 0 auto;
     /*font in form of [font-style] [font-variant] [font-weight] [font-size] [font-family]*/
-    font: normal small-caps bold calc(2px + 1.5vw) arial, helvetica, sans-serif;
+    font: normal small-caps bold calc(2px + 1.5vw) verdana, arial, helvetica, sans-serif;
     /*No white spaces at the bottom*/
     height: 100vh;
     display: flex;
@@ -24,18 +24,14 @@ const StyledTitle = styled.h1`
 `;
 
 export default async function ProfilePage() {
-    //get the current user's session
     const session = await auth();
-    //redirect to homepage if user is not signed in
-    if (!session?.user) redirect("/");
 
-    // Get user information from the session
-    const { name, username, email, image } = session.user;
+    if (!session?.user) redirect("/");
 
     return (
         <PageWrapper>
             <StyledTitle>YOUR PROFILE</StyledTitle>
-            <UserCard name={name} username={username} email={email} image={image} />
+            <UserCard user={session.user} />
         </PageWrapper>
     );
 }

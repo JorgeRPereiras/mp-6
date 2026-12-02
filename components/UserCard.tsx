@@ -1,11 +1,5 @@
+import SignOutButton from "@/components/SignOutButton";
 import styled from "styled-components";
-
-type UserCardProps = {
-    name?: string | null;
-    username?: string;
-    email?: string | null;
-    image?: string | null;
-};
 
 const StyledCard = styled.div`
     display: flex;
@@ -20,41 +14,41 @@ const StyledCard = styled.div`
 `;
 
 const StyledImage = styled.img`
-    border-radius: 50%;
+    border-radius: 12px;
     max-width: 30%;
     border: 3px solid #2C3639;
 `;
 
 const StyledName = styled.p`
-    font-size: calc(2px + 1vw);
+    font-size: calc(2px + 1.5vw);
     font-weight: 700;
     padding: 1%;
     color: #DCD7C9;
 `;
 
-const StyledUsername = styled.p`
-    color: #A27B5C;
-`;
-
 const StyledEmail = styled.p`
     color: #DCD7C9;
     padding: 1%;
-    font-size: calc(2px + 1vw);
+    font-size: calc(2px + 1.5vw);
 `;
 
-export default function UserCard({ name, username, email, image }: UserCardProps) {
+type UserCardProps = {
+    user: {
+        name?: string | null;
+        email?: string | null;
+        image?: string | null;
+    };
+};
+
+export default function UserCard({ user }: UserCardProps) {
     return (
         <StyledCard>
-            {/* Display profile picture if available */}
-            {image && (
-                <StyledImage src={image} alt="Profile" />
+            {user.image && (
+                <StyledImage src={user.image} alt="Profile picture" />
             )}
-            {/* Display name if available */}
-            {name && <StyledName>{name}</StyledName>}
-            {/* Display GitHub username */}
-            <StyledUsername>@{username}</StyledUsername>
-            {/* Display email or fallback message */}
-            <StyledEmail>{email ?? "No public email"}</StyledEmail>
+            <StyledName>{user.name ?? "Not provided"}</StyledName>
+            <StyledEmail>{user.email ?? "Not provided"}</StyledEmail>
+            <SignOutButton />
         </StyledCard>
     );
 }
