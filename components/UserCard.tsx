@@ -45,11 +45,15 @@ const StyledEmail = styled.p`
 export default function UserCard({ name, username, email, image }: UserCardProps) {
     return (
         <StyledCard>
+            {/* Display profile picture if available */}
             {image && (
                 <StyledImage src={image} alt="Profile" />
             )}
+            {/* Display name if available */}
             {name && <StyledName>{name}</StyledName>}
+            {/* Display GitHub username */}
             <StyledUsername>@{username}</StyledUsername>
+            {/* Display email or fallback message */}
             <StyledEmail>{email ?? "No public email"}</StyledEmail>
         </StyledCard>
     );

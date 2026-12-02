@@ -24,9 +24,12 @@ const StyledTitle = styled.h1`
 `;
 
 export default async function ProfilePage() {
+    //get the current user's session
     const session = await auth();
+    //redirect to homepage if user is not signed in
     if (!session?.user) redirect("/");
 
+    // Get user information from the session
     const { name, username, email, image } = session.user;
 
     return (

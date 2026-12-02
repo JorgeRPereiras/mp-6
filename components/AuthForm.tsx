@@ -31,6 +31,7 @@ export default function AuthForm() {
     return (
         <PageWrapper>
             <form
+                //sign in with GitHub and redirect to the profile page
                 action={async () => {
                     "use server";
                     await signIn("github", { redirectTo: "/profile" });
